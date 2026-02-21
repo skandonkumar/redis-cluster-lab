@@ -1,0 +1,76 @@
+services:
+  redis-7000:
+    image: redis:latest
+    container_name: redis-7000
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf", "--port", "7000"]
+    volumes:
+      - ./conf/redis-cluster.conf:/usr/local/etc/redis/redis.conf
+      - redis-7000-data:/data
+    ports:
+      - "7000:7000"
+      - "17000:17000"
+
+# Additional ports added for cluster bus. Without these, cluster nodes won't gossip correctly
+
+  redis-7001:
+    image: redis:latest
+    container_name: redis-7001
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf", "--port", "7001"]
+    volumes:
+      - ./conf/redis-cluster.conf:/usr/local/etc/redis/redis.conf
+      - redis-7001-data:/data
+    ports:
+      - "7001:7001"
+      - "17001:17001"
+
+  redis-7002:
+    image: redis:latest
+    container_name: redis-7002
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf", "--port", "7002"]
+    volumes:
+      - ./conf/redis-cluster.conf:/usr/local/etc/redis/redis.conf
+      - redis-7002-data:/data
+    ports:
+      - "7002:7002"
+      - "17002:17002"
+
+  redis-7003:
+    image: redis:latest
+    container_name: redis-7003
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf", "--port", "7003"]
+    volumes:
+      - ./conf/redis-cluster.conf:/usr/local/etc/redis/redis.conf
+      - redis-7003-data:/data
+    ports:                                                                                
+      - "7003:7003"
+      - "17003:17003"
+
+  redis-7004:
+    image: redis:latest
+    container_name: redis-7004
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf", "--port", "7004"]
+    volumes:
+      - ./conf/redis-cluster.conf:/usr/local/etc/redis/redis.conf
+      - redis-7004-data:/data
+    ports:                                                                                
+      - "7004:7004"
+      - "17004:17004"
+
+  redis-7005:
+    image: redis:latest
+    container_name: redis-7005
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf", "--port", "7005"]
+    volumes:
+      - ./conf/redis-cluster.conf:/usr/local/etc/redis/redis.conf
+      - redis-7005-data:/data
+    ports:
+      - "7005:7005"
+      - "17005:17005"
+
+volumes:
+  redis-7000-data:
+  redis-7001-data:
+  redis-7002-data:
+  redis-7003-data:
+  redis-7004-data:
+  redis-7005-data:
